@@ -10,6 +10,9 @@ updates:
       codeql:
         patterns:
           - "github/codeql-action/*"
+      docker-actions:
+        patterns:
+          - "docker/*"
 
   - package-ecosystem: "docker"
     directory: "helpers/"
