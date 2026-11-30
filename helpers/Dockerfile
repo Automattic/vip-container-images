@@ -1,6 +1,6 @@
 FROM --platform=${BUILDPLATFORM} tonistiigi/xx:latest@sha256:c64defb9ed5a91eacb37f96ccc3d4cd72521c4bd18d5442905b95e2226b0e707 AS xx
 
-FROM --platform=${BUILDPLATFORM} alpine:3.24.2@sha256:294b683cb724975bec92580e1e685676bd4b50bda910ddb8c51d4cabeaec77e6 AS common
+FROM --platform=${BUILDPLATFORM} alpine:3.24.4@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS common
 COPY --from=xx / /
 
 RUN apk add --no-cache binutils clang curl file gawk lld make pkgconf
@@ -18,14 +18,14 @@ RUN \
     curl -fsSL https://github.com/Cyan4973/xxHash/archive/v0.8.3.tar.gz -o /src/v0.8.3.tar.gz && \
     echo 'aae608dfe8213dfd05d909a57718ef82f30722c392344583d3f39050c7f29a80  /src/v0.8.3.tar.gz' | sha256sum -c - && \
     \
-    curl -fsSL https://download.samba.org/pub/rsync/rsync-3.5.1.tar.gz -o /src/rsync-3.5.1.tar.gz && \
-    echo 'c55f9c9dc10fb8bec397b399a0fdded53cc9a2d8e30891bb0d63724d25c37bef  /src/rsync-3.5.1.tar.gz' | sha256sum -c -
+    curl -fsSL https://download.samba.org/pub/rsync/rsync-3.5.2.tar.gz -o /src/rsync-3.5.2.tar.gz && \
+    echo 'a10d591825251e070f74c98df3daad195def4ed81b4a2de16169026aea33f6c8  /src/rsync-3.5.2.tar.gz' | sha256sum -c -
 
 WORKDIR /src
 RUN \
     tar xzf lz4-1.10.0.tar.gz && \
     tar xzf v0.8.3.tar.gz && \
-    tar xzf rsync-3.5.1.tar.gz
+    tar xzf rsync-3.5.2.tar.gz
 
 COPY . .
 
@@ -45,7 +45,7 @@ RUN \
     make libxxhash.a CFLAGS="-DXXH_FORCE_MEMORY_ACCESS=1 -O3 -flto=auto" && \
     make install_libxxhash.a install_libxxhash.includes install_libxxhash.pc PREFIX="$(xx-info sysroot)usr/local"
 
-WORKDIR /src/rsync-3.5.1
+WORKDIR /src/rsync-3.5.2
 RUN \
     ./configure --host=$(xx-clang --print-target-triple) \
         --enable-acl-support --enable-xattr-support --disable-openssl --disable-debug --disable-idn --disable-md2man --disable-locale --without-included-popt --without-included-zlib \
