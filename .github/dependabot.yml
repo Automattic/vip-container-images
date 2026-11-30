@@ -17,6 +17,11 @@ updates:
       interval: "weekly"
 
   - package-ecosystem: "docker"
+    directory: "mailpit/"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "docker"
     directory: "mu-plugins/"
     schedule:
       interval: "weekly"
