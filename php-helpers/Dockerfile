@@ -103,14 +103,14 @@ RUN \
 
 
 FROM --platform=${BUILDPLATFORM} php-common AS php85
+WORKDIR /src/timezonedb
 RUN \
-    pecl bundle memcache && \
     xx-apt-get update && \
-    xx-apt-get install -y --no-install-recommends libmemcached-dev php8.5-dev zlib1g-dev && \
-    ( cd memcache && sed -i 's!ext/standard/php_smart_!Zend/zend_smart_!g' src/*.c src/*.h && phpize && ./configure --host=$(xx-clang --print-target-triple) && make -j$(nproc) && make install && make distclean ) && \
-    ( cd timezonedb && phpize && ./configure --host=$(xx-clang --print-target-triple) && make -j$(nproc) && make install && make distclean ) && \
-    xx-apt-get remove --purge -y --auto-remove libmemcached-dev php8.5-dev zlib1g-dev && \
-    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/* *.tgz
+    xx-apt-get install -y --no-install-recommends php8.5-dev && \
+    phpize && ./configure --host=$(xx-clang --print-target-triple) && make -j$(nproc) && make install && \
+    make distclean && \
+    xx-apt-get remove --purge -y --auto-remove php8.5-dev && \
+    rm -rf /var/lib/apt/lists/* /var/cache/apt/archives/*
 
 
 
@@ -119,4 +119,4 @@ COPY --from=build-mydumper /usr/local/bin/mydumper /usr/local/bin/myloader /etc/
 COPY --from=php82 /usr/lib/php/20220829/timezonedb.so /usr/lib/php/20220829/timezonedb.so
 COPY --from=php83 /usr/lib/php/20230831/timezonedb.so /usr/lib/php/20230831/timezonedb.so
 COPY --from=php84 /usr/lib/php/20240924/timezonedb.so /usr/lib/php/20240924/timezonedb.so
-COPY --from=php85 /usr/lib/php/20250925/memcache.so /usr/lib/php/20250925/timezonedb.so /usr/lib/php/20250925/
+COPY --from=php85 /usr/lib/php/20250925/timezonedb.so /usr/lib/php/20250925/timezonedb.so
