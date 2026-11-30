@@ -59,7 +59,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked --mount=type=cache,t
 		php8.2-cli php8.2-apcu php8.2-curl php8.2-gd php8.2-gmp php8.2-igbinary php8.2-imagick php8.2-imap php8.2-intl php8.2-mbstring php8.2-mysql php8.2-sqlite3 php8.2-xdebug php8.2-xml php8.2-zip php8.2-memcache php8.2-memcached \
 		php8.3-cli php8.3-apcu php8.3-curl php8.3-gd php8.3-gmp php8.3-igbinary php8.3-imagick php8.3-imap php8.3-intl php8.3-mbstring php8.3-mysql php8.3-sqlite3 php8.3-xdebug php8.3-xml php8.3-zip php8.3-memcache php8.3-memcached \
 		php8.4-cli php8.4-apcu php8.4-curl php8.4-gd php8.4-gmp php8.4-igbinary php8.4-imagick php8.4-imap php8.4-intl php8.4-mbstring php8.4-mysql php8.4-sqlite3 php8.4-xdebug php8.4-xml php8.4-zip php8.4-memcache php8.4-memcached \
-		php8.5-cli php8.5-apcu php8.5-curl php8.5-gd php8.5-gmp php8.5-igbinary php8.5-imagick php8.5-imap php8.5-intl php8.5-mbstring php8.5-mysql php8.5-sqlite3 php8.5-xdebug php8.5-xml php8.5-zip                 php8.5-memcached && \
+		php8.5-cli php8.5-apcu php8.5-curl php8.5-gd php8.5-gmp php8.5-igbinary php8.5-imagick php8.5-imap php8.5-intl php8.5-mbstring php8.5-mysql php8.5-sqlite3 php8.5-xdebug php8.5-xml php8.5-zip php8.5-memcache php8.5-memcached \
+		php8.6-cli             php8.6-curl php8.6-gd php8.6-gmp                                            php8.6-intl php8.6-mbstring php8.6-mysql php8.6-sqlite3               php8.6-xml php8.6-zip                                  && \
 	echo "debian ALL=(ALL) NOPASSWD:ALL" > "/etc/sudoers.d/debian" && \
 	chmod 0440 "/etc/sudoers.d/debian" && \
 	echo "xdebug.mode=coverage" | tee -a /etc/php/*/mods-available/xdebug.ini && \
