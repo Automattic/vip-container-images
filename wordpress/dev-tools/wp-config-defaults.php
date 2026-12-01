@@ -191,11 +191,12 @@ if ( defined( 'VIP_GO_APP_ENVIRONMENT') && VIP_GO_APP_ENVIRONMENT === 'local' ) 
 	define( 'DISABLE_JETPACK_ACCOUNT_PROTECTION', true );
 }
 
-(function() {
+// Track constants defined here so startup can identify legacy declarations.
+$GLOBALS['vip_dev_env_dotenv_constants'] = (function() {
 	$env_file = '/app/.env';
+	$constants = [];
 	if ( is_file( $env_file ) && is_readable( $env_file ) ) {
 		$lines    = file( $env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES );
-		$env_vars = [];
 		foreach ( $lines as $line ) {
 			if ( strpos( $line, '=' ) !== false ) {
 				list( $key, $value ) = explode( '=', $line, 2 );
@@ -211,12 +212,14 @@ if ( defined( 'VIP_GO_APP_ENVIRONMENT') && VIP_GO_APP_ENVIRONMENT === 'local' ) 
 					$value = str_replace( "\\'", "'", $value );
 				}
 
-$constant = str_starts_with( $key, 'VIP_ENV_VAR_' ) ? $key : 'VIP_ENV_VAR_' . $key;
+				$constant = str_starts_with( $key, 'VIP_ENV_VAR_' ) ? $key : 'VIP_ENV_VAR_' . $key;
 				if ( ! defined( $constant ) ) {
 					$value = str_replace( [ '$', '"', '\\', "\r", "\n", "\t" ], [ '\\$', '\\"', '\\\\', '\\r', '\\n', '\\t' ], $value );
 					define( $constant, $value );
+					$constants[ $constant ] = true;
 				}
 			}
 		}
 	}
+	return $constants;
 })();
