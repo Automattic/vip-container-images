@@ -237,21 +237,34 @@ fi
 
 echo "Processing environment variables..."
 for var in $(wp config list VIP_ENV_VAR_ --fields=name --format=csv 2>/dev/null | tail -n +2); do
-  wp config delete "${var}" --quiet
+  case "$var" in
+    VIP_ENV_VAR_*)
+      # The list includes runtime constants, but delete only edits wp-config.php.
+      if wp config has "$var" --type=constant; then
+        wp config delete "$var" --type=constant --quiet
+      fi
+      ;;
+  esac
 done
 
 if env | grep -qE '^VIP_ENV_VAR_'; then
   # shellcheck disable=SC2016 # no variable expansion is meant here
-  wp eval 'foreach (get_defined_constants() as $k => $_) if (str_starts_with($k, "VIP_ENV_VAR_")) exit(100); exit(0);' > /dev/null 2>&1
+  wp eval '
+    $constants = array_diff_key(get_defined_constants(true)["user"], $GLOBALS["vip_dev_env_dotenv_constants"] ?? []);
+    foreach ($constants as $name => $_) {
+      if (str_starts_with($name, "VIP_ENV_VAR_")) exit(100);
+    }
+  ' > /dev/null 2>&1
   if [ $? -eq 100 ]; then
     # shellcheck disable=SC2016 # no variable expansion is meant here
     echo "${YELLOW}${STRONG}WARNING:${RESET} ${CODE}VIP_ENV_VAR_${ENDCODE} constants have been detected in the code. Please remove them, as the system handles them automatically now."
     php /dev-tools/backfill-env-vars.php
-  else
-    for var in $(env | grep -E '^VIP_ENV_VAR_'); do
-      key=$(echo "${var}" | cut -d= -f1)
-      value=$(echo "${var}" | cut -d= -f2-)
-      wp config set --quiet "${key}" "${value}"
+  elif config_keys=$(wp config list VIP_ENV_VAR_ --fields=name,type --format=csv 2>/dev/null); then
+    # Keep the fallback for variables supplied only through the process environment.
+    for key in $(env | sed -n 's/^\(VIP_ENV_VAR_[A-Za-z0-9_]*\)=.*/\1/p'); do
+      if ! printf '%s\n' "$config_keys" | grep -Fxq "$key,constant"; then
+        wp config set --type=constant --quiet "$key" "$(printenv "$key")"
+      fi
     done
   fi
 fi
