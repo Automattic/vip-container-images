@@ -1,11 +1,10 @@
 [
   {
-    "ref": "44f00f092d0af6fa205155cd8f8a0c4ca203f097",
+    "ref": "7.2",
     "tag": "7.2",
-    "tests_ref": "trunk",
-    "cacheable": false,
+    "cacheable": true,
     "locked": true,
-    "prerelease": true
+    "prerelease": false
   },
   {
     "ref": "7.1.5",
