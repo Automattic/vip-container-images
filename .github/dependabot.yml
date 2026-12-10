@@ -1,3 +1,10 @@
+# Updates are batched into as few PRs as possible:
+# - GitHub Actions updates arrive in one weekly `github-actions` PR;
+# - base image updates for every image directory arrive in one weekly `docker` PR.
+#
+# Add each new image's directory to the `docker` list below.
+# To move one dependency out of a batch into its own PR (e.g. it breaks a build), add it to the group's
+# `exclude-patterns`. Dependabot then opens a separate PR for it. Remove the exclusion once that PR merges.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
@@ -7,64 +14,26 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      codeql:
+      github-actions:
         patterns:
-          - "github/codeql-action/*"
-      docker-actions:
+          - "*"
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/helpers"
+      - "/mailpit"
+      - "/mu-plugins"
+      - "/nginx"
+      - "/photon"
+      - "/php-fpm"
+      - "/php-helpers"
+      - "/skeleton"
+      - "/traefik"
+      - "/wordpress"
+      - "/wp-test-runner"
+    schedule:
+      interval: "weekly"
+    groups:
+      docker:
         patterns:
-          - "docker/*"
-
-  - package-ecosystem: "docker"
-    directory: "helpers/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "mailpit/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "mu-plugins/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "nginx/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "photon/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "php-fpm/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "php-helpers/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "skeleton/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "traefik/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "wordpress/"
-    schedule:
-      interval: "weekly"
-
-  - package-ecosystem: "docker"
-    directory: "wp-test-runner/"
-    schedule:
-      interval: "weekly"
+          - "*"
