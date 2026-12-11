@@ -1,4 +1,4 @@
-FROM gcr.io/distroless/cc-debian12:latest@sha256:e5d81ddde149641e2a9ba55be4545bc125c67de07508b03ba4c22e6eb0ded5aa
+FROM gcr.io/distroless/cc-debian13:latest@sha256:d3060f1f46d2e4b2e11b5dfc1244df4402ec9f3e3cc2ecca5eae6bd1ee76890a
 
 ARG TARGETARCH
 COPY --chmod=0755 bin/${TARGETARCH}/edge-workers-runtime /usr/local/bin/edge-workers-runtime
