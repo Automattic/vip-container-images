@@ -1,0 +1,60 @@
+name: Build Edge Workers runtime
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "edge-workers-runtime/**"
+      - ".github/workflows/edge-workers-runtime.yml"
+      - ".github/actions/build-docker-image/**"
+  pull_request:
+    paths:
+      - "edge-workers-runtime/**"
+      - ".github/workflows/edge-workers-runtime.yml"
+      - ".github/actions/build-docker-image/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  smoke:
+    name: Verify runtime on ${{ matrix.runner }}
+    strategy:
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify the artifacts and start the native image
+        working-directory: edge-workers-runtime
+        run: |
+          sha256sum --check SHA256SUMS
+          docker build -t edge-workers-runtime:test .
+          bash smoke-test.sh edge-workers-runtime:test
+
+  image:
+    needs: smoke
+    runs-on: ubuntu-latest
+    permissions:
+      packages: write
+      contents: read
+      pull-requests: write
+      security-events: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Read the upstream runtime revision
+        id: runtime
+        run: echo "revision=$(cut -c1-12 edge-workers-runtime/REVISION)" >> "$GITHUB_OUTPUT"
+      - uses: ./.github/actions/build-docker-image
+        with:
+          context: edge-workers-runtime
+          push: ${{ github.ref == 'refs/heads/master' && github.event_name != 'pull_request' }}
+          primaryTag: ghcr.io/automattic/vip-container-images/edge-workers-runtime:${{ steps.runtime.outputs.revision }}

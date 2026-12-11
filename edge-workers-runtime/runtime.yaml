@@ -1,0 +1,30 @@
+client_sockets: [/sockets/client.sock]
+origin_sockets: [/sockets/origin.sock]
+workers_dir: /workers
+upstream:
+  client_socket: /sockets/return-client.sock
+  origin_socket: /sockets/return-origin.sock
+limits:
+  # Match the limits a worker sees at the VIP edge.
+  max_memory_mb: 32
+  max_site_memory_mb: 256
+  max_duration_ms: 2500
+  max_body_bytes: 10485760
+  max_crypto_input_bytes: 10485760
+  max_html_rules_bytes: 32768
+  max_headers: 100
+  max_header_bytes: 65536
+  max_table_entries: 10000
+  default_fetch_hops: 3
+  # A single local site needs fewer concurrent instances.
+  pool_capacity: 16
+  max_concurrency: 8
+fetch:
+  fwmark: 0
+  timeout_ms: 2000
+  idle_timeout_ms: 500
+  max_request_bytes: 10485760
+  max_response_bytes: 10485760
+  max_inflight_per_site: 32
+metrics:
+  addr: 0.0.0.0:9090
