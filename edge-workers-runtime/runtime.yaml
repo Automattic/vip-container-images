@@ -1,0 +1,13 @@
+client_sockets: [/sockets/client.sock]
+origin_sockets: [/sockets/origin.sock]
+workers_dir: /workers
+upstream:
+  client_socket: /sockets/return-client.sock
+  origin_socket: /sockets/return-origin.sock
+limits:
+  pool_capacity: 16
+  max_concurrency: 8
+fetch:
+  fwmark: 0
+metrics:
+  addr: 0.0.0.0:9090
