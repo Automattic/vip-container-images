@@ -11,7 +11,7 @@ RUN rsync -a -r --delete --exclude-from="/mu-plugins-tmp/.dockerignore" /mu-plug
 RUN rsync -a -r --delete --exclude-from="/mu-plugins-ext/.dockerignore" --exclude-from="/mu-plugins-ext/.devenvignore" /mu-plugins-ext/* /mu-plugins
 RUN mkdir /shared
 
-FROM ghcr.io/automattic/vip-container-images/helpers:v1@sha256:bf4154e8c8a6ac1bc903d6b6241684c757b40d8fe2b6dc5bacd0cdd3a0849e7f AS helpers
+FROM ghcr.io/automattic/vip-container-images/helpers:v1@sha256:e6a680d2cea4bbc0662469384fcdb52814ac9a98cac48c2a096408dc4114dcbb AS helpers
 FROM busybox:stable-musl@sha256:3c6ae8008e2c2eedd141725c30b20d9c36b026eb796688f88205845ef17aa213
 
 COPY --from=build --link /shared /shared

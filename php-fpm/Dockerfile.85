@@ -1,4 +1,4 @@
-FROM ghcr.io/automattic/vip-container-images/php-helpers:latest@sha256:1ff533b6eecab5c51b08c604ed465ad2f0d2269dd255c76bf16517e61e0abc0a AS build
+FROM ghcr.io/automattic/vip-container-images/php-helpers:latest@sha256:6ac0b7ef22951af744ed6f4ba1107d9df858ef9b69aaac3b8f68f9164b197f1d AS build
 FROM debian:bookworm@sha256:1d04200c2ece1d4d75a2a6f8e11ebce7d86a2ae28b34bb2c9cbb3ee9f4953e75
 ARG TARGETARCH
 
