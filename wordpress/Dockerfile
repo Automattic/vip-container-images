@@ -20,7 +20,7 @@ RUN \
             "s/youremptytestdbnamehere/wordpress_test/; s/yourusernamehere/wordpress/; s/yourpasswordhere/wordpress/; s/localhost/database/; s:dirname( __FILE__ ) . '/src/':'/wp/':" \
         > /wordpress-tests-lib/wp-tests-config.php
 
-FROM ghcr.io/automattic/vip-container-images/helpers:v1@sha256:e6a680d2cea4bbc0662469384fcdb52814ac9a98cac48c2a096408dc4114dcbb AS helpers
+FROM ghcr.io/automattic/vip-container-images/helpers:v1@sha256:f7dca1e63a95e44a8cb760feb13354c3337c2c7676ffee865a2064805efa6f15 AS helpers
 FROM busybox:stable-musl@sha256:3c6ae8008e2c2eedd141725c30b20d9c36b026eb796688f88205845ef17aa213
 ENV WP_TESTS_DIR=/wp/wp-content/wordpress-tests-lib
 COPY --from=build-wp --link /wp /wp
