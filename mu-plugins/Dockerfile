@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1.7
-FROM --platform=$BUILDPLATFORM alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
+FROM --platform=$BUILDPLATFORM alpine:3.25.1@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 
 RUN apk add --no-cache git rsync && mkdir -p /mu-plugins
 RUN git clone --depth 1 --single-branch https://github.com/Automattic/vip-go-mu-plugins-ext /mu-plugins-ext
@@ -11,7 +11,7 @@ RUN rsync -a -r --delete --exclude-from="/mu-plugins-tmp/.dockerignore" /mu-plug
 RUN rsync -a -r --delete --exclude-from="/mu-plugins-ext/.dockerignore" --exclude-from="/mu-plugins-ext/.devenvignore" /mu-plugins-ext/* /mu-plugins
 RUN mkdir /shared
 
-FROM ghcr.io/automattic/vip-container-images/helpers:v1@sha256:e6a680d2cea4bbc0662469384fcdb52814ac9a98cac48c2a096408dc4114dcbb AS helpers
+FROM ghcr.io/automattic/vip-container-images/helpers:v1@sha256:f7dca1e63a95e44a8cb760feb13354c3337c2c7676ffee865a2064805efa6f15 AS helpers
 FROM busybox:stable-musl@sha256:3c6ae8008e2c2eedd141725c30b20d9c36b026eb796688f88205845ef17aa213
 
 COPY --from=build --link /shared /shared
