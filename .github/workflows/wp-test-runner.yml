@@ -29,6 +29,7 @@ jobs:
     name: Build Docker image
     runs-on: ubuntu-latest
     permissions:
+      artifact-metadata: write
       contents: read
       packages: write
     steps:
